@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edan Park · Proposta de entrega</title>
+<style>
+@font-face{font-family:"Montserrat";src:url({{font}}) format("woff2");font-weight:100 900;font-display:swap}
+:root{--navy:#2a3447;--navy-2:#1e2736;--navy-3:#3b475d;--orange:#c35007;--orange-ink:#a94305;--orange-lt:#f59b5b;--paper:#f2f3f5;--paper-2:#e6e9ee;--muted:#576175;--line:rgba(42,52,71,.16);--f:"Montserrat",system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0f141c;overflow:hidden;font-family:var(--f);color:var(--navy);-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:#fff}
+.s{position:absolute;inset:0;visibility:hidden;overflow:hidden;background:#fff;padding:96px 120px}
+.s.on{visibility:visible;z-index:3}.s.prev{visibility:visible;z-index:2}
+.s.navy{background:var(--navy);color:#fff}.s.paper{background:var(--paper)}
+.wipe{position:absolute;inset:0;z-index:5;background:var(--orange);visibility:hidden;pointer-events:none}
+.eyebrow{font:700 22px/1.3 var(--f);letter-spacing:.18em;text-transform:uppercase;color:var(--orange-ink)}
+.navy .eyebrow{color:var(--orange-lt)}
+h1{font:800 124px/1 var(--f);letter-spacing:-.035em;text-wrap:balance}
+h2{font:800 82px/1.04 var(--f);letter-spacing:-.03em;text-wrap:balance}
+.lead{font:500 32px/1.5 var(--f);color:var(--muted);max-width:30em}
+.navy .lead{color:rgba(255,255,255,.78)}
+.logo-word{height:34px;width:auto;color:var(--navy)}.navy .logo-word{color:#fff}
+.l-navy{stroke:currentColor;stroke-width:14;stroke-linejoin:miter}.l-orange{stroke:var(--orange);stroke-width:11;stroke-linejoin:miter}
+.s .logo-icon .l-navy{stroke:var(--navy)}.navy .logo-icon .l-navy{stroke:#fff}
+/* entradas */
+.rv{opacity:0;transform:translateY(34px)}
+.on .rv{animation:rv .85s var(--ease) calc(var(--d,0)*110ms + 520ms) forwards}
+@keyframes rv{to{opacity:1;transform:none}}
+.draw path{stroke-dasharray:1;stroke-dashoffset:1}
+.on .draw path{animation:draw 2.2s var(--ease) .5s forwards}.on .draw path:nth-child(2){animation-delay:.9s}.on .draw path:nth-child(3){animation-delay:1.25s}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* peças */
+.row{display:flex;gap:80px;align-items:center;height:100%}
+.col{display:grid;gap:30px;align-content:center}
+.chip{display:inline-block;padding:12px 22px;border-bottom:4px solid var(--orange);background:var(--navy);color:#fff;font:700 22px/1 var(--f);letter-spacing:.06em;text-transform:uppercase}
+.list{display:grid;gap:22px;font:600 32px/1.35 var(--f)}
+.list li{list-style:none;display:block;position:relative;padding-left:44px}
+.list li::before{content:"";position:absolute;left:0;top:11px;width:18px;height:18px;background:var(--orange)}
+.list small{display:block;font:500 25px/1.45 var(--f);color:var(--muted);margin-top:4px}
+.navy .list small{color:rgba(255,255,255,.7)}
+.bf{border:1px solid rgba(0,0,0,.12);background:#fff;box-shadow:0 40px 80px -40px rgba(20,28,40,.55);position:relative}
+.bf::before{content:"";display:block;height:34px;background:#e9ecf1;border-bottom:1px solid rgba(0,0,0,.08);background-image:radial-gradient(circle,#c35007 0 5px,transparent 6px),radial-gradient(circle,#9aa3b2 0 5px,transparent 6px),radial-gradient(circle,#9aa3b2 0 5px,transparent 6px);background-size:34px 34px;background-repeat:no-repeat;background-position:8px 0,40px 0,72px 0}
+.bf img,.bf video{display:block;width:100%}
+.ph{width:300px;aspect-ratio:9/19.5;background:#10131a;border-radius:44px;padding:11px;box-shadow:0 40px 70px -30px rgba(10,16,26,.7);position:relative;flex:none}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:34px;display:block}
+.ph::after{content:"";position:absolute;left:50%;top:18px;width:84px;height:22px;margin-left:-42px;background:#10131a;border-radius:12px}
+.zoom{animation:none}.on .zoom{animation:kb 14s ease-out forwards}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.045)}}
+.cut{clip-path:polygon(0 13.8%,31.6% 0,100% 15.6%,100% 100%,0 100%)}
+.line{position:absolute;pointer-events:none}
+/* drop zone (antes) */
+.drop{border:3px dashed rgba(42,52,71,.35);background:repeating-linear-gradient(135deg,rgba(42,52,71,.04) 0 14px,transparent 14px 28px);display:grid;place-items:center;text-align:center;padding:30px;cursor:pointer;position:relative;overflow:hidden}
+.drop b{display:block;font:800 30px/1.2 var(--f);margin-bottom:8px}.drop span{font:500 22px/1.4 var(--f);color:var(--muted)}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.drop.has b,.drop.has span{display:none}.drop.has{border-style:solid;border-color:var(--navy)}
+[contenteditable]{outline:0;border-bottom:3px dotted rgba(195,80,7,.6);cursor:text;min-width:2ch;display:inline-block}
+/* anéis */
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.ring{display:grid;justify-items:center;gap:14px;font:700 20px/1.2 var(--f);letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.ring i{--v:0;width:150px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--orange) calc(var(--v)*1%),var(--paper-2) 0);display:grid;place-items:center;font-style:normal;position:relative}
+.ring i::before{content:"";position:absolute;inset:14px;border-radius:50%;background:#fff}
+.ring i b{position:relative;font:800 48px/1 var(--f);letter-spacing:-.03em}
+/* números */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid rgba(255,255,255,.25)}
+.num{padding:44px 40px 0 0;display:grid;gap:10px;align-content:start}
+.num+.num{padding-left:44px;border-left:2px solid rgba(255,255,255,.18)}
+.num:nth-child(n+4){margin-top:44px;border-top:2px solid rgba(255,255,255,.18);padding-top:44px}
+.num:nth-child(4){border-left:0;padding-left:0}
+.num b{font:800 132px/1 var(--f);letter-spacing:-.045em}.num b small{font-size:.36em;color:var(--orange-lt);letter-spacing:0;margin-left:.1em}
+.num span{font:600 28px/1.35 var(--f);color:rgba(255,255,255,.85)}
+/* pilha de valor */
+.stack{display:grid;gap:26px;width:1040px}
+.st{display:grid;grid-template-columns:420px 1fr 190px;gap:26px;align-items:center;font:700 27px/1.2 var(--f)}
+.st .bar{height:40px;background:var(--paper-2);position:relative}
+.st .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--navy);width:0;transition:width 1.2s var(--ease)}
+.st .bar i::after{content:"";position:absolute;right:0;top:0;bottom:0;width:16px;background:var(--orange)}
+.on .st .bar i{width:var(--w)}
+.st em{font-style:normal;text-align:right;color:var(--muted);font-size:25px}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:4px solid var(--navy);padding-top:20px;margin-top:10px;font:800 36px/1 var(--f)}
+.total b{font:800 54px/1 var(--f);color:var(--orange-ink)}
+/* preço */
+.price{font:800 300px/0.9 var(--f);letter-spacing:-.06em}
+.price small{font-size:.28em;letter-spacing:0;color:var(--orange-lt);margin-right:.12em}
+.tag{display:inline-block;padding:16px 26px;background:var(--orange);color:#fff;font:800 28px/1 var(--f);letter-spacing:.04em;text-transform:uppercase}
+/* compare slider */
+.cmp{position:relative;overflow:hidden;user-select:none;cursor:ew-resize;touch-action:none}
+.cmp img{display:block;width:100%}.cmp .b{position:absolute;inset:0;clip-path:inset(0 0 0 var(--p,50%))}
+.cmp .b img{height:100%;object-fit:cover}
+.cmp .hd{position:absolute;top:0;bottom:0;left:var(--p,50%);width:6px;margin-left:-3px;background:var(--orange)}
+.cmp .hd::after{content:"⇆";position:absolute;top:50%;left:50%;width:76px;height:76px;margin:-38px 0 0 -38px;background:var(--orange);color:#fff;display:grid;place-items:center;font:800 40px/1 var(--f)}
+.cmp .lb{position:absolute;top:44px;padding:12px 20px;background:var(--navy);color:#fff;font:700 22px/1 var(--f);letter-spacing:.08em;text-transform:uppercase;border-bottom:4px solid var(--orange)}
+/* chrome */
+#bar{position:absolute;left:0;bottom:0;height:8px;background:var(--orange);width:0;z-index:20;transition:width .6s var(--ease)}
+#cnt{position:absolute;right:48px;bottom:30px;z-index:20;font:700 22px/1 var(--f);letter-spacing:.14em;color:var(--muted)}
+.navy~#cnt{color:#fff}
+#hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;font:600 13px/1 var(--f);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);pointer-events:none;transition:opacity .6s}
+.ctl{position:fixed;top:50%;z-index:30;width:56px;height:56px;margin-top:-28px;background:rgba(30,39,54,.9);color:#fff;border:1.5px solid rgba(255,255,255,.5);font:700 24px/1 var(--f);cursor:pointer;display:grid;place-items:center;opacity:.0;transition:opacity .3s}
+body:hover .ctl{opacity:.85}#prev{left:12px}#next{right:12px}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.on .rv,.on .zoom,.on .draw path{animation:none}.draw path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 01 · CAPA -->
+<section class="s navy" data-t="Capa">
+  <svg class="logo-icon draw line" style="right:-260px;top:110px;width:980px;opacity:.38" viewBox="555 0 925 625" fill="none" aria-hidden="true">{{iconPaths}}</svg>
+  <div class="rv" style="--d:0">{{logoWord}}</div>
+  <div class="col" style="position:absolute;left:120px;bottom:140px;width:1180px">
+    <span class="eyebrow rv" style="--d:1">Proposta de entrega · Edan Park</span>
+    <h1 class="rv" style="--d:2">O site que explica o polo e vende lote.</h1>
+    <p class="lead rv" style="--d:3">O que foi construído, o que mudou do antes para o depois e quanto isso vale.</p>
+  </div>
+</section>
+
+<!-- 02 · PONTO DE PARTIDA -->
+<section class="s" data-t="Ponto de partida">
+  <div class="row">
+    <div class="col" style="width:860px">
+      <span class="eyebrow rv" style="--d:0">O ponto de partida</span>
+      <h2 class="rv" style="--d:1">Um polo grande, com um site que não acompanhava.</h2>
+      <ul class="list rv" style="--d:2">
+        <li>Carregamento lento<small>O tempo de espera atrapalhava a experiência de quem queria conhecer o polo.</small></li>
+        <li>Lotes como imagem parada<small>Planta com legendas desenhadas: não dava para clicar, comparar nem pedir um lote.</small></li>
+        <li>Fotos girando sem função<small>O carrossel da página inicial enfeitava, mas não levava ninguém a falar com a equipe.</small></li>
+      </ul>
+    </div>
+    <div class="rv" style="--d:3;flex:1;height:760px;display:grid">
+      <label class="drop" data-slot="antes1"><b>Print do site antigo</b><span>Arraste a imagem, cole (Ctrl+V) ou clique para escolher</span><input type="file" accept="image/*" hidden></label>
+    </div>
+  </div>
+</section>
+
+<!-- 03 · VELOCIDADE -->
+<section class="s paper" data-t="Velocidade">
+  <span class="eyebrow rv" style="--d:0">Antes × depois · velocidade</span>
+  <h2 class="rv" style="--d:1;margin-top:14px">De lento para abrir na hora.</h2>
+  <div style="display:grid;grid-template-columns:.9fr 1.3fr;gap:70px;margin-top:56px;height:640px">
+    <div class="rv" style="--d:2;display:grid;grid-template-rows:auto 1fr auto;gap:22px">
+      <span class="chip" style="justify-self:start;background:#7a8396;border-color:#7a8396">Antes</span>
+      <label class="drop" data-slot="antes2"><b>Print do PageSpeed (site antigo)</b><span>Rode em pagespeed.web.dev e solte o print aqui</span><input type="file" accept="image/*" hidden></label>
+      <div style="font:600 26px/1.4 var(--f);color:var(--muted)">Desempenho: <span contenteditable data-k="a_perf">—</span> · Carregamento (LCP): <span contenteditable data-k="a_lcp">—</span></div>
+    </div>
+    <div class="rv" style="--d:3;background:#fff;padding:44px 50px;border-top:6px solid var(--orange);display:grid;gap:34px;align-content:start">
+      <span class="chip" style="justify-self:start">Depois</span>
+      <div class="rings">
+        <div class="ring"><i data-ring="99"><b>0</b></i>Desempenho</div>
+        <div class="ring"><i data-ring="100"><b>0</b></i>Acessibilidade</div>
+        <div class="ring"><i data-ring="100"><b>0</b></i>Boas práticas</div>
+        <div class="ring"><i data-ring="100"><b>0</b></i>SEO</div>
+      </div>
+      <ul class="list" style="font-size:29px">
+        <li>Primeira tela em ~1 s e conteúdo pronto em 2 s<small>Lighthouse, celular simulado em 4G lenta. Sem travar (TBT 0 ms) e sem a página “pular” (CLS 0).</small></li>
+        <li>~165 KB antes do vídeo<small>O vídeo em alta qualidade só baixa depois que a página já abriu.</small></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · IDENTIDADE -->
+<section class="s" data-t="Identidade">
+  <div class="row">
+    <div class="col" style="width:760px">
+      <span class="eyebrow rv" style="--d:0">A identidade</span>
+      <h2 class="rv" style="--d:1">O logo virou o layout, não só um selo no canto.</h2>
+      <ul class="list rv" style="--d:2">
+        <li>O telhado recorta fotos e blocos<small>Mesmos ângulos do logo, em cada seção.</small></li>
+        <li>A linha laranja cruza as imagens<small>Como no logo, ela atravessa o telhado.</small></li>
+        <li>O galpão se desenha ao fundo<small>Traço a traço, nas margens e na chamada final.</small></li>
+      </ul>
+      <div class="rv" style="display:flex;gap:14px;align-items:center;--d:3">
+        <i style="width:84px;height:84px;background:var(--navy)"></i><i style="width:84px;height:84px;background:var(--orange)"></i><i style="width:84px;height:84px;background:#fff;border:2px solid var(--line)"></i>
+        <span style="font:700 24px/1.3 var(--f);margin-left:12px">#2A3447 · #C35007 · Montserrat</span>
+      </div>
+    </div>
+    <div class="rv" style="--d:2;flex:1;position:relative;height:820px">
+      <div class="cut" style="position:absolute;inset:0;background:var(--navy)"><img class="zoom" src="{{img:poster}}" style="width:100%;height:100%;object-fit:cover;object-position:50% 42%" alt=""></div>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" aria-hidden="true"><path d="M0 100V13.8L31.6 0L100 15.6V100" fill="none" stroke="#2a3447" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M41.5 -3V10.5L107 25.5" fill="none" stroke="#c35007" stroke-width="5" vector-effect="non-scaling-stroke"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · HERO -->
+<section class="s navy" data-t="Hero em vídeo">
+  <div class="row" style="gap:90px">
+    <div class="col" style="width:700px">
+      <span class="eyebrow rv" style="--d:0">A primeira tela</span>
+      <h2 class="rv" style="--d:1">O reel do cliente virou o hero.</h2>
+      <ul class="list rv" style="--d:2">
+        <li>Toca sozinho, mudo e em loop<small>720×1280 a 30 quadros, sem corte brusco na volta.</small></li>
+        <li>O site abre antes do vídeo<small>Ele só começa a baixar quando a página já carregou.</small></li>
+        <li>Funciona no celular<small>Se o aparelho bloquear o autoplay, começa ao rolar ou tocar.</small></li>
+      </ul>
+    </div>
+    <div class="rv" style="flex:1;position:relative;height:840px;--d:2">
+      <div class="bf" style="position:absolute;left:0;top:70px;width:860px"><img class="zoom" src="{{img:hero}}" alt=""></div>
+      <div class="ph" style="position:absolute;right:0;top:-10px;width:330px"><img src="{{img:m-hero}}" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · MAPA DE LOTES (vídeo) -->
+<section class="s paper" data-t="Mapa de lotes">
+  <div class="row" style="gap:70px">
+    <div class="col" style="width:640px">
+      <span class="eyebrow rv" style="--d:0">Mapa de lotes</span>
+      <h2 class="rv" style="--d:1">Cada lote a um clique.</h2>
+      <ul class="list rv" style="--d:2">
+        <li>13 lotes clicáveis<small>Quadra, tamanho relativo e pedido direto.</small></li>
+        <li>Percurso guiado<small>Um marcador passa pelas vias internas e para em cada lote.</small></li>
+        <li>“Quero este lote”<small>A mensagem já chega com o lote escolhido.</small></li>
+      </ul>
+    </div>
+    <div class="bf rv" style="--d:2;width:1080px"><video data-vid muted loop playsinline preload="auto" src="{{video}}"></video></div>
+  </div>
+</section>
+
+<!-- 07 · 2D x 3D -->
+<section class="s" data-t="2D e 3D">
+  <div style="display:flex;justify-content:space-between;align-items:end">
+    <div><span class="eyebrow rv" style="--d:0">Mapa de lotes</span><h2 class="rv" style="--d:1;margin-top:12px">Da planta à vista aérea.</h2></div>
+    <p class="lead rv" style="--d:2;max-width:620px;font-size:28px">Arraste a linha: a mesma seleção, na planta 2D e na vista 3D.</p>
+  </div>
+  <div class="cmp bf rv" style="--d:3;margin:36px auto 0;width:1180px" data-cmp>
+    <img src="{{img:lm2d}}" alt="Planta 2D"><div class="b"><img src="{{img:lm3d}}" alt="Vista 3D"></div><span class="hd"></span>
+    <span class="lb" style="left:44px">Planta 2D</span><span class="lb" style="right:44px">Vista 3D</span>
+  </div>
+</section>
+
+<!-- 08 · TOUR -->
+<section class="s navy" data-t="Tour 360">
+  <div class="row" style="gap:70px">
+    <div class="col" style="width:620px">
+      <span class="eyebrow rv" style="--d:0">Tour 360°</span>
+      <h2 class="rv" style="--d:1">Conhecer o polo antes de visitar.</h2>
+      <ul class="list rv" style="--d:2">
+        <li>5 paradas e um giro de 360°<small>Visão geral, fachada, heliponto, galpão e módulos.</small></li>
+        <li>Mapa do tour<small>Um ponto por parada, com o cone de onde você olha.</small></li>
+        <li>Entrar na cena<small>A câmera avança e mostra os pontos de interesse.</small></li>
+      </ul>
+    </div>
+    <div class="rv" style="flex:1;position:relative;height:860px;--d:2">
+      <div class="bf" style="position:absolute;left:0;top:30px;width:980px"><img src="{{img:tour}}" alt=""></div>
+      <div class="bf" style="position:absolute;left:300px;top:380px;width:760px"><img src="{{img:tourcena}}" alt=""></div>
+      <div class="ph" style="position:absolute;right:-30px;top:40px;width:280px"><img src="{{img:m-tour}}" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · MAPA ESTRATÉGICO + SIMULADOR -->
+<section class="s paper" data-t="Localização e simulador">
+  <span class="eyebrow rv" style="--d:0">Argumentos de venda</span>
+  <h2 class="rv" style="--d:1;margin-top:12px">A localização e o tamanho, mostrados.</h2>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:56px;margin-top:50px;align-items:start">
+    <div class="rv" style="--d:2"><div class="bf"><img src="{{img:geo}}" alt=""></div>
+      <p style="font:700 28px/1.4 var(--f);margin-top:22px">Mapa estratégico<small style="display:block;font:500 24px/1.4 var(--f);color:var(--muted)">Distâncias até Campinas, São Paulo, Santos, BH e Rio.</small></p></div>
+    <div class="rv" style="--d:3"><div class="bf"><img src="{{img:sim}}" alt=""></div>
+      <p style="font:700 28px/1.4 var(--f);margin-top:22px">Simulador de área<small style="display:block;font:500 24px/1.4 var(--f);color:var(--muted)">Quanto espaço a operação precisa, em campos de futebol.</small></p></div>
+  </div>
+</section>
+
+<!-- 10 · CELULAR -->
+<section class="s navy" data-t="Celular">
+  <div class="row" style="gap:100px">
+    <div class="col" style="width:760px">
+      <span class="eyebrow rv" style="--d:0">No celular</span>
+      <h2 class="rv" style="--d:1">Os mesmos módulos, pensados para o dedo.</h2>
+      <ul class="list rv" style="--d:2">
+        <li>Mapa de lotes com tira de lotes e cartão compacto</li>
+        <li>Tour com layout para o celular em pé e deitado</li>
+        <li>Testado de 320 a 915 px, sem rolagem lateral</li>
+      </ul>
+    </div>
+    <div class="rv" style="display:flex;gap:44px;align-items:center;margin-top:20px;--d:2">
+      <div class="ph" style="width:310px;transform:translateY(40px)"><img src="{{img:m-hero}}" alt=""></div>
+      <div class="ph" style="width:330px;transform:translateY(-30px)"><img src="{{img:m-lotes}}" alt=""></div>
+      <div class="ph" style="width:310px;transform:translateY(40px)"><img src="{{img:m-tour}}" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · NÚMEROS -->
+<section class="s navy" data-t="Em números" style="background:var(--navy-2)">
+  <span class="eyebrow rv" style="--d:0">O que foi entregue, em números</span>
+  <h2 class="rv" style="--d:1;margin:14px 0 54px">Muito mais do que uma página.</h2>
+  <div class="nums rv" style="--d:2">
+    <div class="num"><b data-count="6">0</b><span>abas: início, empreendimento, infraestrutura, localização, tour 360° e contato</span></div>
+    <div class="num"><b data-count="13">0</b><span>lotes clicáveis, em planta 2D e em vista 3D</span></div>
+    <div class="num"><b data-count="5">0</b><span>paradas no tour 360°, mais o mapa do tour</span></div>
+    <div class="num"><b data-count="99">0</b><span>nota de desempenho no Lighthouse, e 100 nas outras três</span></div>
+    <div class="num"><b data-count="0">0</b><span>violações de acessibilidade nos testes automáticos</span></div>
+    <div class="num"><b data-count="1">0</b><span>arquivo para publicar: arrastar e pronto</span></div>
+  </div>
+</section>
+
+<!-- 12 · QUANTO VALERIA -->
+<section class="s" data-t="Quanto valeria">
+  <div class="row" style="gap:90px;align-items:flex-start;padding-top:20px">
+    <div class="col" style="width:640px;padding-top:30px">
+      <span class="eyebrow rv" style="--d:0">Antes do preço</span>
+      <h2 class="rv" style="--d:1">Quanto isso valeria no mercado.</h2>
+      <p class="lead rv" style="--d:2;font-size:27px">Referência de mercado estimada para cada módulo, em projetos de site para empreendimentos. Não é orçamento de terceiros.</p>
+    </div>
+    <div class="stack rv" style="--d:2">
+      <div class="st"><span>Identidade aplicada ao layout</span><div class="bar"><i style="--w:12%"></i></div><em>R$ 4–6 mil</em></div>
+      <div class="st"><span>Site de 6 abas</span><div class="bar"><i style="--w:27%"></i></div><em>R$ 8–12 mil</em></div>
+      <div class="st"><span>Mapa de lotes 2D/3D + percurso</span><div class="bar"><i style="--w:35%"></i></div><em>R$ 8–15 mil</em></div>
+      <div class="st"><span>Tour 360°</span><div class="bar"><i style="--w:23%"></i></div><em>R$ 6–10 mil</em></div>
+      <div class="st"><span>Mapa estratégico e simulador</span><div class="bar"><i style="--w:12%"></i></div><em>R$ 3–5 mil</em></div>
+      <div class="st"><span>Velocidade, celular, acessibilidade</span><div class="bar"><i style="--w:12%"></i></div><em>R$ 3–5 mil</em></div>
+      <div class="total"><span>Referência de mercado</span><b>R$ 32–53 mil</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · PREÇO -->
+<section class="s navy" data-t="Investimento">
+  <svg class="logo-icon draw line" style="right:-240px;bottom:-60px;width:820px;opacity:.22" viewBox="555 0 925 625" fill="none" aria-hidden="true">{{iconPaths}}</svg>
+  <div class="col" style="height:100%;justify-content:center;gap:34px;position:relative">
+    <span class="eyebrow rv" style="--d:0">Investimento</span>
+    <div class="price rv" style="--d:1"><small>R$</small>3.500</div>
+    <div class="rv" style="--d:2;display:flex;gap:18px;flex-wrap:wrap;align-items:center"><span class="tag">À vista</span><span style="font:700 30px/1 var(--f)">ou em 2x de R$ 1.750</span></div>
+    <p class="lead rv" style="--d:3;max-width:1050px;font-size:34px"><span contenteditable data-k="motivo" style="border-color:rgba(245,155,91,.7)">Condição de parceria: o projeto entra no portfólio como case de empreendimento e a Edan Park indica o trabalho.</span></p>
+    <p class="lead rv" style="--d:4;max-width:1050px;font-size:30px">Isso é uma fração do valor de um único lote: vender um só já paga o site.</p>
+  </div>
+</section>
+
+<!-- 14 · INCLUSO / EXTRA -->
+<section class="s paper" data-t="Escopo">
+  <span class="eyebrow rv" style="--d:0">Escopo claro</span>
+  <h2 class="rv" style="--d:1;margin-top:12px">O que está incluso e o que é extra.</h2>
+  <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:34px;margin-top:56px">
+    <div class="rv" style="--d:2;background:#fff;padding:44px;border-top:6px solid var(--orange)"><span class="chip">Incluso</span>
+      <ul class="list" style="margin-top:30px;font-size:27px"><li>Site de 6 abas com a identidade da Edan Park</li><li>Mapa de lotes 2D/3D, percurso, tour 360° e mapa estratégico</li><li>Versão para celular e arquivo único pronto para publicar</li><li>Publicação e 2 rodadas de ajustes</li></ul></div>
+    <div class="rv" style="--d:3;background:#fff;padding:44px;border-top:6px solid var(--navy)"><span class="chip" style="background:var(--navy-3)">Extra</span>
+      <ul class="list" style="margin-top:30px;font-size:27px"><li>Novas páginas ou módulos</li><li>Novas fotos e vídeos</li><li>Domínio e e-mails</li><li>Anúncios e tráfego pago</li></ul></div>
+    <div class="rv" style="--d:4;background:var(--navy);color:#fff;padding:44px;border-top:6px solid var(--orange-lt)"><span class="chip" style="background:var(--orange)">Manutenção</span>
+      <p style="font:800 64px/1 var(--f);margin:34px 0 18px;letter-spacing:-.03em"><span contenteditable data-k="manut" style="border-color:rgba(245,155,91,.7)">R$ 350</span><small style="font-size:.4em;color:var(--orange-lt)"> /mês</small></p>
+      <p style="font:500 26px/1.5 var(--f);color:rgba(255,255,255,.8)">Opcional: hospedagem, atualização de lotes e disponibilidade, relatório de acessos.</p></div>
+  </div>
+</section>
+
+<!-- 15 · PRÓXIMOS PASSOS -->
+<section class="s" data-t="Próximos passos">
+  <div class="row" style="gap:100px">
+    <div class="col" style="width:880px">
+      <span class="eyebrow rv" style="--d:0">Próximos passos</span>
+      <h2 class="rv" style="--d:1">Para ir ao ar, falta pouco.</h2>
+      <p class="lead rv" style="--d:2;font-size:30px">Com estas informações da Edan Park o site fica completo:</p>
+      <ul class="list rv" style="--d:3"><li>WhatsApp, e-mail e telefone<small>Hoje o formulário avisa que ainda não há canal configurado.</small></li><li>Metragem de cada lote<small>O cartão do lote deixa de mostrar “sob consulta”.</small></li><li>Domínio onde o site vai ficar</li></ul>
+    </div>
+    <div class="rv" style="--d:3;flex:1;height:800px;position:relative;background:var(--navy);padding:64px;display:grid;align-content:end;color:#fff" >
+      <svg class="logo-icon draw line" style="right:-30px;top:30px;width:620px;opacity:.5" viewBox="555 0 925 625" fill="none" aria-hidden="true">{{iconPaths}}</svg>
+      <div style="position:relative;display:grid;gap:26px"><span class="eyebrow" style="color:var(--orange-lt)">Vamos publicar</span><p style="font:800 64px/1.06 var(--f);letter-spacing:-.03em">Aprovou? O site sobe no mesmo dia.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wipe" id="wipe"></div>
+<div id="bar"></div><div id="cnt"></div>
+</div>
+<button class="ctl" id="prev" aria-label="Slide anterior">←</button><button class="ctl" id="next" aria-label="Próximo slide">→</button>
+<div id="hint">← → ou clique para avançar · F tela cheia</div>
+
+<script>
+(function(){
+var stage=document.getElementById("stage"),slides=[].slice.call(stage.querySelectorAll(".s")),bar=document.getElementById("bar"),cnt=document.getElementById("cnt"),wipe=document.getElementById("wipe");
+var cur=-1,busy=false,N=slides.length,fmt=new Intl.NumberFormat("pt-BR");
+/* escala 1920x1080 */
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform="scale("+s+") translate(-50%,-50%)";stage.style.transformOrigin="0 0";stage.style.left="50%";stage.style.top="50%"}
+function fit2(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform="translate(-50%,-50%) scale("+s+")";stage.style.transformOrigin="50% 50%"}
+addEventListener("resize",fit2);fit2();
+/* transição: faixa laranja em formato de telhado + novo slide subindo */
+var ROOF0="polygon(0 113.8%,31.6% 100%,100% 115.6%,100% 200%,0 200%)",ROOF1="polygon(0 -30%,31.6% -44%,100% -28%,100% 100%,0 100%)";
+function go(n,instant){
+  if(busy||n<0||n>=N||n===cur)return;
+  var old=cur>=0?slides[cur]:null,nx=slides[n];
+  var anim=!instant&&old&&!matchMedia("(prefers-reduced-motion:reduce)").matches;
+  busy=true;
+  slides.forEach(function(s){s.classList.remove("prev")});
+  if(old){old.classList.remove("on");old.classList.add("prev")}
+  if(anim){
+    wipe.style.visibility="visible";wipe.style.zIndex=4;
+    wipe.animate([{clipPath:ROOF0},{clipPath:ROOF1}],{duration:760,easing:"cubic-bezier(.65,0,.25,1)",fill:"forwards"});
+    nx.style.visibility="visible";nx.classList.add("on");nx.style.zIndex=6;
+    nx.animate([{clipPath:ROOF0},{clipPath:ROOF1}],{duration:760,delay:150,easing:"cubic-bezier(.65,0,.25,1)",fill:"both"}).onfinish=function(){nx.style.zIndex="";nx.style.clipPath="";wipe.style.visibility="hidden";if(old)old.classList.remove("prev");busy=false};
+  }else{nx.classList.add("on");if(old)old.classList.remove("prev");busy=false}
+  cur=n;bar.style.width=((n+1)/N*100)+"%";cnt.textContent=(n+1<10?"0":"")+(n+1)+" / "+N;
+  cnt.style.color=nx.classList.contains("navy")?"#fff":"var(--muted)";
+  history.replaceState(null,"","#"+(n+1));
+  enter(nx);
+}
+function enter(s){
+  [].forEach.call(s.querySelectorAll("[data-count]"),function(el){var to=+el.dataset.count,t0=performance.now()+900;(function st(t){var p=Math.max(0,Math.min(1,(t-t0)/1500));el.textContent=fmt.format(Math.round(to*(1-Math.pow(1-p,4))));if(p<1)requestAnimationFrame(st)})(performance.now())});
+  [].forEach.call(s.querySelectorAll("[data-ring]"),function(el){var to=+el.dataset.ring,b=el.querySelector("b"),t0=performance.now()+1000;(function st(t){var p=Math.max(0,Math.min(1,(t-t0)/1400)),v=Math.round(to*(1-Math.pow(1-p,3)));el.style.setProperty("--v",v);b.textContent=v;if(p<1)requestAnimationFrame(st)})(performance.now())});
+  [].forEach.call(document.querySelectorAll("video[data-vid]"),function(v){if(s.contains(v)){v.currentTime=0;var pr=v.play();pr&&pr.catch(function(){})}else v.pause()});
+}
+function next(){go(cur+1)}function prev(){go(cur-1)}
+document.getElementById("next").onclick=function(e){e.stopPropagation();next()};document.getElementById("prev").onclick=function(e){e.stopPropagation();prev()};
+addEventListener("keydown",function(e){var k=e.key;if(e.target.isContentEditable)return;if(k==="ArrowRight"||k===" "||k==="PageDown"||k==="Enter")(e.preventDefault(),next());else if(k==="ArrowLeft"||k==="PageUp")prev();else if(k==="Home")go(0);else if(k==="End")go(N-1);else if(k==="f"||k==="F"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}});
+stage.addEventListener("click",function(e){if(e.target.closest("label,[contenteditable],.cmp,video"))return;var r=stage.getBoundingClientRect();(e.clientX-r.left)<r.width*.3?prev():next()});
+var tx=0;addEventListener("touchstart",function(e){tx=e.touches[0].clientX},{passive:true});addEventListener("touchend",function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)d<0?next():prev()},{passive:true});
+/* comparador 2D x 3D */
+[].forEach.call(document.querySelectorAll("[data-cmp]"),function(c){var drag=false;function mv(e){var r=c.getBoundingClientRect(),x=(e.touches?e.touches[0].clientX:e.clientX),k=r.width/c.offsetWidth;c.style.setProperty("--p",Math.max(4,Math.min(96,(x-r.left)/r.width*100))+"%")}c.addEventListener("pointerdown",function(e){drag=true;c.setPointerCapture(e.pointerId);mv(e)});c.addEventListener("pointermove",function(e){if(drag)mv(e)});c.addEventListener("pointerup",function(){drag=false})});
+/* zonas para colar prints (antes) + campos editáveis, salvos no navegador */
+function ls(k,v){try{if(v===undefined)return localStorage.getItem("edan-"+k);localStorage.setItem("edan-"+k,v)}catch(e){}}
+[].forEach.call(document.querySelectorAll(".drop"),function(d){
+  var key="img-"+d.dataset.slot,inp=d.querySelector("input");
+  function show(src){var im=d.querySelector("img");if(!im){im=document.createElement("img");d.appendChild(im)}im.src=src;d.classList.add("has")}
+  var saved=ls(key);if(saved)show(saved);
+  function load(f){if(!f||f.type.indexOf("image")!==0)return;var r=new FileReader();r.onload=function(){show(r.result);ls(key,r.result)};r.readAsDataURL(f)}
+  inp.addEventListener("change",function(){load(inp.files[0])});
+  d.addEventListener("dragover",function(e){e.preventDefault()});d.addEventListener("drop",function(e){e.preventDefault();load(e.dataTransfer.files[0])});
+  d.addEventListener("mouseenter",function(){window.__drop=d});
+});
+addEventListener("paste",function(e){var d=window.__drop;if(!d||!e.clipboardData)return;var it=[].filter.call(e.clipboardData.items,function(i){return i.type.indexOf("image")===0})[0];if(it){var f=it.getAsFile(),r=new FileReader();r.onload=function(){var im=d.querySelector("img");if(!im){im=document.createElement("img");d.appendChild(im)}im.src=r.result;d.classList.add("has");ls("img-"+d.dataset.slot,r.result)};r.readAsDataURL(f)}});
+[].forEach.call(document.querySelectorAll("[contenteditable]"),function(el){var k="txt-"+el.dataset.k,v=ls(k);if(v)el.textContent=v;el.addEventListener("input",function(){ls(k,el.textContent)});el.addEventListener("keydown",function(e){e.stopPropagation()})});
+var h=parseInt(location.hash.slice(1),10);go(h>=1&&h<=N?h-1:0,true);
+setTimeout(function(){document.getElementById("hint").style.opacity=0},5000);
+})();
+</script>
+</body>
+</html>
