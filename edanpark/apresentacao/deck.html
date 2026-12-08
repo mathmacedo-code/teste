@@ -50,6 +50,7 @@ h2{font:800 82px/1.04 var(--f);letter-spacing:-.03em;text-wrap:balance}
 .cut{clip-path:polygon(0 13.8%,31.6% 0,100% 15.6%,100% 100%,0 100%)}
 .line{position:absolute;pointer-events:none}
 /* drop zone (antes) */
+.bf.flat::before{display:none}
 .drop{border:3px dashed rgba(42,52,71,.35);background:repeating-linear-gradient(135deg,rgba(42,52,71,.04) 0 14px,transparent 14px 28px);display:grid;place-items:center;text-align:center;padding:30px;cursor:pointer;position:relative;overflow:hidden}
 .drop b{display:block;font:800 30px/1.2 var(--f);margin-bottom:8px}.drop span{font:500 22px/1.4 var(--f);color:var(--muted)}
 .drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
@@ -126,9 +127,7 @@ body:hover .ctl{opacity:.85}#prev{left:12px}#next{right:12px}
         <li>Fotos girando sem função<small>O carrossel da página inicial enfeitava, mas não levava ninguém a falar com a equipe.</small></li>
       </ul>
     </div>
-    <div class="rv" style="--d:3;flex:1;height:760px;display:grid">
-      <label class="drop" data-slot="antes1"><b>Print do site antigo</b><span>Arraste a imagem, cole (Ctrl+V) ou clique para escolher</span><input type="file" accept="image/*" hidden></label>
-    </div>
+    <div class="rv" style="--d:3;flex:1;display:grid;gap:18px"><span class="chip" style="justify-self:start;background:#7a8396;border-color:#7a8396">Site antigo</span><div class="bf"><img src="{{img:antes-site}}" alt="Site antigo da Edan Park"></div><p style="font:500 24px/1.45 var(--f);color:var(--muted)">Lotes e localização contados em texto e foto, sem nada para clicar ou comparar.</p></div>
   </div>
 </section>
 
@@ -137,10 +136,10 @@ body:hover .ctl{opacity:.85}#prev{left:12px}#next{right:12px}
   <span class="eyebrow rv" style="--d:0">Antes × depois · velocidade</span>
   <h2 class="rv" style="--d:1;margin-top:14px">De lento para abrir na hora.</h2>
   <div style="display:grid;grid-template-columns:.9fr 1.3fr;gap:70px;margin-top:56px;height:640px">
-    <div class="rv" style="--d:2;display:grid;grid-template-rows:auto 1fr auto;gap:22px">
+    <div class="rv" style="--d:2;display:grid;grid-template-rows:auto auto auto;gap:22px;align-content:start">
       <span class="chip" style="justify-self:start;background:#7a8396;border-color:#7a8396">Antes</span>
-      <label class="drop" data-slot="antes2"><b>Print do PageSpeed (site antigo)</b><span>Rode em pagespeed.web.dev e solte o print aqui</span><input type="file" accept="image/*" hidden></label>
-      <div style="font:600 26px/1.4 var(--f);color:var(--muted)">Desempenho: <span contenteditable data-k="a_perf">—</span> · Carregamento (LCP): <span contenteditable data-k="a_lcp">—</span></div>
+      <div class="bf flat"><img src="{{img:antes-ps}}" alt="PageSpeed do site antigo"></div>
+      <div style="font:700 28px/1.4 var(--f);color:var(--navy)">Desempenho 37 · primeira tela em 3,9 s · carregamento (LCP) 4,7 s<small style="display:block;font:500 22px/1.4 var(--f);color:var(--muted)">PageSpeed Insights, celular.</small></div>
     </div>
     <div class="rv" style="--d:3;background:#fff;padding:44px 50px;border-top:6px solid var(--orange);display:grid;gap:34px;align-content:start">
       <span class="chip" style="justify-self:start">Depois</span>
@@ -151,7 +150,7 @@ body:hover .ctl{opacity:.85}#prev{left:12px}#next{right:12px}
         <div class="ring"><i data-ring="100"><b>0</b></i>SEO</div>
       </div>
       <ul class="list" style="font-size:29px">
-        <li>Primeira tela em ~1 s e conteúdo pronto em 2 s<small>Lighthouse, celular simulado em 4G lenta. Sem travar (TBT 0 ms) e sem a página “pular” (CLS 0).</small></li>
+        <li>Desempenho de 37 para 99, carregamento (LCP) de 4,7 s para 2,0 s<small>Primeira tela em ~1 s. Depois medido no Lighthouse (celular simulado, 4G lenta); sem travar (TBT 0 ms) e sem a página “pular” (CLS 0).</small></li>
         <li>~165 KB antes do vídeo<small>O vídeo em alta qualidade só baixa depois que a página já abriu.</small></li>
       </ul>
     </div>
@@ -288,7 +287,7 @@ body:hover .ctl{opacity:.85}#prev{left:12px}#next{right:12px}
     <div class="num"><b data-count="6">0</b><span>abas: início, empreendimento, infraestrutura, localização, tour 360° e contato</span></div>
     <div class="num"><b data-count="13">0</b><span>lotes clicáveis, em planta 2D e em vista 3D</span></div>
     <div class="num"><b data-count="5">0</b><span>paradas no tour 360°, mais o mapa do tour</span></div>
-    <div class="num"><b data-count="99">0</b><span>nota de desempenho no Lighthouse, e 100 nas outras três</span></div>
+    <div class="num"><b data-count="99">0</b><span>de desempenho no Lighthouse (antes: 37), e 100 nas outras três</span></div>
     <div class="num"><b data-count="0">0</b><span>violações de acessibilidade nos testes automáticos</span></div>
     <div class="num"><b data-count="1">0</b><span>arquivo para publicar: arrastar e pronto</span></div>
   </div>
@@ -300,16 +299,16 @@ body:hover .ctl{opacity:.85}#prev{left:12px}#next{right:12px}
     <div class="col" style="width:640px;padding-top:30px">
       <span class="eyebrow rv" style="--d:0">Antes do preço</span>
       <h2 class="rv" style="--d:1">Quanto isso valeria no mercado.</h2>
-      <p class="lead rv" style="--d:2;font-size:27px">Referência de mercado estimada para cada módulo, em projetos de site para empreendimentos. Não é orçamento de terceiros.</p>
+      <p class="lead rv" style="--d:2;font-size:27px">Estimativa conservadora de mercado para cada módulo, em projetos de site para empreendimentos. Não é orçamento de terceiros.</p>
     </div>
     <div class="stack rv" style="--d:2">
-      <div class="st"><span>Identidade aplicada ao layout</span><div class="bar"><i style="--w:12%"></i></div><em>R$ 4–6 mil</em></div>
-      <div class="st"><span>Site de 6 abas</span><div class="bar"><i style="--w:27%"></i></div><em>R$ 8–12 mil</em></div>
-      <div class="st"><span>Mapa de lotes 2D/3D + percurso</span><div class="bar"><i style="--w:35%"></i></div><em>R$ 8–15 mil</em></div>
-      <div class="st"><span>Tour 360°</span><div class="bar"><i style="--w:23%"></i></div><em>R$ 6–10 mil</em></div>
-      <div class="st"><span>Mapa estratégico e simulador</span><div class="bar"><i style="--w:12%"></i></div><em>R$ 3–5 mil</em></div>
-      <div class="st"><span>Velocidade, celular, acessibilidade</span><div class="bar"><i style="--w:12%"></i></div><em>R$ 3–5 mil</em></div>
-      <div class="total"><span>Referência de mercado</span><b>R$ 32–53 mil</b></div>
+      <div class="st"><span>Identidade aplicada ao layout</span><div class="bar"><i style="--w:25%"></i></div><em>R$ 1,5–2,5 mil</em></div>
+      <div class="st"><span>Site de 6 abas</span><div class="bar"><i style="--w:50%"></i></div><em>R$ 3–5 mil</em></div>
+      <div class="st"><span>Mapa de lotes 2D/3D + percurso</span><div class="bar"><i style="--w:56%"></i></div><em>R$ 3–6 mil</em></div>
+      <div class="st"><span>Tour 360°</span><div class="bar"><i style="--w:38%"></i></div><em>R$ 2–4 mil</em></div>
+      <div class="st"><span>Mapa estratégico e simulador</span><div class="bar"><i style="--w:19%"></i></div><em>R$ 1–2 mil</em></div>
+      <div class="st"><span>Velocidade, celular, acessibilidade</span><div class="bar"><i style="--w:19%"></i></div><em>R$ 1–2 mil</em></div>
+      <div class="total"><span>Referência de mercado</span><b>R$ 12–21 mil</b></div>
     </div>
   </div>
 </section>
