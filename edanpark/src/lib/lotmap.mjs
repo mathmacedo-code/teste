@@ -84,6 +84,7 @@ export function lotMapSection() {
         </aside>
       </div>
       <p class="lm__note">Contornos e numeração conforme a planta do empreendimento. A área de cada lote é informada pela equipe comercial.</p>
+      <p class="lm__note">Disponibilidade sujeita a confirmação: alguns lotes podem já estar vendidos ou reservados.</p>
     </div>
   </div>
 </section>`;
