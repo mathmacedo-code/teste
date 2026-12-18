@@ -6,12 +6,77 @@
   "outputDirectory": "dist",
   "trailingSlash": true,
   "headers": [
-    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/media/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] },
-    { "source": "/(.*)", "headers": [
-      { "key": "X-Content-Type-Options", "value": "nosniff" },
-      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
-    ] }
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/media/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/edan-park",
+      "destination": "/empreendimento/",
+      "statusCode": 301
+    },
+    {
+      "source": "/lotes",
+      "destination": "/#lotes",
+      "statusCode": 301
+    },
+    {
+      "source": "/tour-virtual",
+      "destination": "/tour-360/",
+      "statusCode": 301
+    },
+    {
+      "source": "/seja-um-corretor-parceiro",
+      "destination": "/contato/",
+      "statusCode": 302
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/:slug(lote-[0-9]+(?:-[a-z0-9]+)?)",
+      "destination": "/#lotes",
+      "statusCode": 301
+    }
   ]
 }
