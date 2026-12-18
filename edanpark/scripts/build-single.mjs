@@ -16,8 +16,8 @@ const uri = async (file, mime) => `data:${mime};base64,${await b64(file)}`;
 const kb = (n) => (n / 1024).toFixed(0) + " KB";
 
 const { site, nav } = await imp("src/data/site.mjs");
-const { header, footer, jsonLd } = await imp("src/layout.mjs");
-const pageFiles = ["index", "empreendimento", "infraestrutura", "localizacao", "tour-360", "contato"];
+const { header, footer, jsonLd, consentBanner } = await imp("src/layout.mjs");
+const pageFiles = ["index", "empreendimento", "infraestrutura", "localizacao", "tour-360", "contato", "politica-de-privacidade"];
 const pages = [];
 for (const f of pageFiles) pages.push((await imp(`src/pages/${f}.mjs`)).default);
 
@@ -50,7 +50,7 @@ const posterUri = await uri(join(root, "public/media/hero-poster.webp"), "image/
 const videoB64 = await b64(join(root, "public/media/hero-sm.mp4"));
 
 // ---------- Abas
-const LINKS = { "": "#inicio", empreendimento: "#empreendimento", infraestrutura: "#infraestrutura", localizacao: "#localizacao", "tour-360": "#tour", contato: "#contato" };
+const LINKS = { "": "#inicio", empreendimento: "#empreendimento", infraestrutura: "#infraestrutura", localizacao: "#localizacao", "tour-360": "#tour", contato: "#contato", "politica-de-privacidade": "#privacidade" };
 async function transform(html) {
   html = html.replace(/href="\/([a-z0-9-]*)\/?(\?[^"]*)?"/g, (m, k, q = "") => (k in LINKS ? `href="${LINKS[k]}${q}"` : m));
   // poster do hero: imagem embutida direto no HTML (é o LCP)
@@ -68,11 +68,11 @@ for (const p of pages) {
   bodies.push(`<div data-view="${p.nav}" data-title="${(p.nav === "inicio" ? `${site.name} — ${site.tagline} em ${site.city}, ${site.state}` : `${p.title} · ${site.name}`).replace(/"/g, "&quot;")}">${inner}</div>`);
 }
 const hdr = await transform(header({ nav: null }));
-const ftr = await transform(footer());
+const ftr = await transform(footer() + consentBanner());
 
 const home = pages[0];
 const favicon = `data:image/svg+xml;base64,${await b64(join(root, "public/brand/favicon.svg"))}`;
-const first = `(function(d){d.className+=" js";var h=decodeURIComponent(location.hash.slice(1)).split("?")[0],m={"":"inicio",inicio:1,empreendimento:1,infraestrutura:1,localizacao:1,tour:1,contato:1};d.setAttribute("data-v",m[h]?(h||"inicio"):"inicio")})(document.documentElement)`;
+const first = `(function(d){d.className+=" js";var h=decodeURIComponent(location.hash.slice(1)).split("?")[0],m={"":"inicio",inicio:1,empreendimento:1,infraestrutura:1,localizacao:1,tour:1,contato:1,privacidade:1};d.setAttribute("data-v",m[h]?(h||"inicio"):"inicio")})(document.documentElement)`;
 const fillFn = `function __h(k,u){var l=document.querySelectorAll('img[data-k="'+k+'"]');for(var i=0;i<l.length;i++)l[i].src=u}`;
 const photoScripts = Object.entries(imgDict).map(([k, u]) => `<script>__h(${JSON.stringify(k)},${JSON.stringify(u)})</script>`).join("\n");
 
