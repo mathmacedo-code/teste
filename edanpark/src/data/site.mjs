@@ -10,12 +10,12 @@ export const site = {
   region: "Sul de Minas Gerais",
 
   // Canais de contato. Campos vazios simplesmente não aparecem no site.
-  // CONFIRMAR: preencher com os dados reais.
+  // CONFIRMAR: valores copiados do site antigo (edanpark.com.br) em 18/12/2026.
   contact: {
-    whatsapp: "", // só dígitos com DDI, ex.: "5535999999999"
-    phone: "", // exibição, ex.: "(35) 3000-0000"
-    email: "", // ex.: "comercial@edanpark.com.br"
-    address: "", // endereço completo / CEP
+    whatsapp: "5535998184043", // só dígitos com DDI, ex.: "5535999999999"
+    phone: "(35) 99818-4043", // exibição, ex.: "(35) 3000-0000"
+    email: "contato@edanpark.com.br", // ex.: "comercial@edanpark.com.br"
+    address: "Rodovia LMG-844, km 2+300, lado esquerdo, Bom Repouso, Estiva - MG, CEP 37542-000", // endereço completo / CEP
     // Endpoint de formulário (Formspree, Netlify Forms, Make, n8n...). Se vazio, o formulário
     // abre o WhatsApp ou o e-mail acima, com a mensagem já preenchida.
     formEndpoint: "",
@@ -24,9 +24,19 @@ export const site = {
   // CONFIRMAR: coordenadas exatas do empreendimento (hoje: centro de Estiva, aproximado).
   geo: { lat: -22.4575, lon: -46.0178 },
   social: {
-    instagram: "", // ex.: "https://instagram.com/edanpark"
+    instagram: "https://www.instagram.com/edanpark.poloindustrial/",
     linkedin: "",
+    facebook: "https://www.facebook.com/people/Edan-Park/61572528886110/",
+    youtube: "https://www.youtube.com/@EDANPARKPOLO",
   },
+};
+
+// Medição de anúncios: mesmas tags do site antigo. Só carregam depois que o visitante aceita os cookies.
+// Lista vazia / "" desliga. CONFIRMAR com quem cuida do tráfego.
+export const analytics = {
+  gtm: ["GTM-MJ7FQTGR", "GTM-WL93VNTP"],
+  google: ["GT-TWZC5BNJ", "AW-17006901028"],
+  metaPixel: "1408435000174047",
 };
 
 // As abas. Para renomear, reordenar ou remover uma aba, edite aqui (e a página em src/pages).

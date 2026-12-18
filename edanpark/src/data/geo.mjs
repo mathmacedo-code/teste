@@ -2,7 +2,7 @@
 // Contornos de MG, SP e RJ: @svg-maps/brazil 2.0.0, de Victor Cazanave, licença CC BY 4.0
 // (https://creativecommons.org/licenses/by/4.0/). Modificados: reprojetados, simplificados e suavizados.
 //
-// CONFIRMAR: distâncias RODOVIÁRIAS aproximadas a partir de Estiva (MG). Só Campinas (161 km) veio do site atual
+// CONFIRMAR: distâncias RODOVIÁRIAS aproximadas a partir de Estiva (MG). Campinas, São Paulo, BH e Rio vêm do site atual; Santos é estimativa
 // do cliente (source: "site-atual"); São Paulo, Santos, Belo Horizonte e Rio de Janeiro são estimativas (source: "estimado").
 export const geo = {
   viewBox: [820,730],
@@ -15,10 +15,10 @@ export const geo = {
   edan: {"x":438.3,"y":527.6,"lat":-22.4589,"lon":-46.0214},
   cities: [
     {"id":"campinas","name":"Campinas","x":377.4,"y":555.4,"lat":-22.9099,"lon":-47.0626,"km":161,"note":"SP","source":"site-atual"},
-    {"id":"sao-paulo","name":"São Paulo","x":402.5,"y":594.9,"lat":-23.5505,"lon":-46.6333,"km":200,"note":"SP","source":"estimado"},
+    {"id":"sao-paulo","name":"São Paulo","x":402.5,"y":594.9,"lat":-23.5505,"lon":-46.6333,"km":170,"note":"SP","source":"site-atual"},
     {"id":"santos","name":"Santos","x":420,"y":620.2,"lat":-23.9608,"lon":-46.3336,"km":275,"note":"SP","source":"estimado"},
-    {"id":"belo-horizonte","name":"Belo Horizonte","x":560.4,"y":370.9,"lat":-19.9167,"lon":-43.9345,"km":400,"note":"MG","source":"estimado"},
-    {"id":"rio-de-janeiro","name":"Rio de Janeiro","x":605,"y":555.2,"lat":-22.9068,"lon":-43.1729,"km":400,"note":"RJ","source":"estimado"},
+    {"id":"belo-horizonte","name":"Belo Horizonte","x":560.4,"y":370.9,"lat":-19.9167,"lon":-43.9345,"km":430,"note":"MG","source":"site-atual"},
+    {"id":"rio-de-janeiro","name":"Rio de Janeiro","x":605,"y":555.2,"lat":-22.9068,"lon":-43.1729,"km":415,"note":"RJ","source":"site-atual"},
   ],
   credit: {"name":"@svg-maps/brazil","author":"Victor Cazanave","license":"CC BY 4.0","licenseUrl":"https://creativecommons.org/licenses/by/4.0/","url":"https://github.com/VictorCazanave/svg-maps","note":"reprojetado, simplificado e suavizado"},
 };
