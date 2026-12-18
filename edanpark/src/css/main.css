@@ -346,3 +346,15 @@ button{background:none;border:0;padding:0;cursor:pointer}
   .draw path{stroke-dashoffset:0}
 }
 @media print{.hdr,.menu,.progress{display:none}}
+
+/* aviso de cookies e texto legal */
+.consent{position:fixed;left:16px;right:16px;bottom:16px;z-index:90;max-width:720px;margin-inline:auto;display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:18px 20px;background:#fff;color:var(--navy);border:1px solid var(--line-2);box-shadow:0 12px 40px rgba(30,39,54,.22)}
+.consent[hidden]{display:none}
+.consent p{flex:1 1 280px;font-size:.88rem}
+.consent a{text-decoration:underline}
+.consent__act{display:flex;gap:10px}
+.consent .btn--ghost{color:var(--navy)}
+.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline}
+.ftr__base a{text-decoration:underline}
+.legal h2{font-size:1.15rem;color:var(--ink);margin-top:1em}
+.lm__note + .lm__note{margin-top:6px}
