@@ -1,4 +1,4 @@
-import { site, nav } from "./data/site.mjs";
+import { site, nav, analytics } from "./data/site.mjs";
 import { esc, icon, logoWord } from "./lib/ui.mjs";
 
 const year = new Date().getFullYear();
@@ -33,6 +33,8 @@ function contactLines() {
   if (c.phone) out.push(`<a href="tel:${esc(c.phone.replace(/\D/g, ""))}">${icon("phone")} ${esc(c.phone)}</a>`);
   if (c.email) out.push(`<a href="mailto:${esc(c.email)}">${icon("mail")} ${esc(c.email)}</a>`);
   if (site.social.instagram) out.push(`<a href="${esc(site.social.instagram)}" rel="noopener">${icon("instagram")} Instagram</a>`);
+  if (site.social.facebook) out.push(`<a href="${esc(site.social.facebook)}" rel="noopener">Facebook</a>`);
+  if (site.social.youtube) out.push(`<a href="${esc(site.social.youtube)}" rel="noopener">YouTube</a>`);
   if (site.social.linkedin) out.push(`<a href="${esc(site.social.linkedin)}" rel="noopener">${icon("linkedin")} LinkedIn</a>`);
   return out;
 }
@@ -54,8 +56,19 @@ export function footer() {
         : `<p class="ftr__hint">Envie uma mensagem pelo formulário e retornamos em breve.</p>`
     }<a class="btn btn--ghost btn--sm" href="/contato/">Pedir contato ${icon("arrow-right")}</a></div>
   </div>
-  <div class="wrap ftr__base"><span>© ${year} ${esc(site.name)} · ${esc(site.tagline)}</span><span>${esc(site.city)}, ${esc(site.state)}</span></div>
+  <div class="wrap ftr__base"><span>© ${year} ${esc(site.name)} · ${esc(site.tagline)}</span><span><a href="/politica-de-privacidade/">Política de privacidade</a> · <button type="button" class="linkbtn" data-consent-open>Cookies</button></span><span>${esc(site.city)}, ${esc(site.state)}</span></div>
 </footer>`;
+}
+
+export function consentBanner() {
+  return `
+<div class="consent" data-consent data-tags="${esc(JSON.stringify(analytics))}" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies de medição e publicidade (Google e Meta) somente se você aceitar. <a href="/politica-de-privacidade/">Saiba mais</a>.</p>
+  <div class="consent__act">
+    <button type="button" class="btn btn--ghost btn--sm" data-consent-no>Recusar</button>
+    <button type="button" class="btn btn--primary btn--sm" data-consent-yes>Aceitar</button>
+  </div>
+</div>`;
 }
 
 export function jsonLd(page) {
@@ -67,7 +80,7 @@ export function jsonLd(page) {
     url: site.url,
     logo: site.url + "/brand/favicon.svg",
     address: { "@type": "PostalAddress", addressLocality: site.city, addressRegion: site.state, addressCountry: "BR" },
-    ...(site.social.instagram || site.social.linkedin ? { sameAs: [site.social.instagram, site.social.linkedin].filter(Boolean) } : {}),
+    ...(Object.values(site.social).some(Boolean) ? { sameAs: Object.values(site.social).filter(Boolean) } : {}),
   };
   const graph = [org];
   if (page.nav === "localizacao" || page.nav === "inicio") {
@@ -86,7 +99,7 @@ export function layout(page, ctx) {
   const url = site.url + page.path;
   const title = page.nav === "inicio" ? `${site.name} — ${site.tagline} em ${site.city}, ${site.state}` : `${page.title} · ${site.name}`;
   const css = ["main.css", ...(page.css || [])].map((f) => `<link rel="stylesheet" href="${ctx.asset(f)}">`).join("");
-  const js = ["main.js", ...(page.scripts || [])].map((f) => `<script defer src="${ctx.asset(f)}"></script>`).join("");
+  const js = ["main.js", "consent.js", ...(page.scripts || [])].map((f) => `<script defer src="${ctx.asset(f)}"></script>`).join("");
   return `<!doctype html>
 <html lang="pt-BR" data-contact="/contato/">
 <head>
@@ -118,6 +131,7 @@ ${header(page)}
 ${page.body(ctx)}
 </main>
 ${page.nofooter ? "" : footer()}
+${consentBanner()}
 ${js}
 </body>
 </html>`;
