@@ -42,6 +42,7 @@ if (form) {
     if (!form.checkValidity()) return form.reportValidity();
     const d = Object.fromEntries(new FormData(form));
     if (d.site) return done("Obrigado! Entraremos em contato em breve."); // honeypot
+    window.dataLayer?.push({ event: "lead_form_submit" });
     const area = nf.format(+d.area);
     const text = [
       "Olá! Gostaria de saber mais sobre o Edan Park.",
